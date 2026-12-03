@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVANZA Inversionistas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a private-banking statement made friendly — clear, trustworthy, no hype.
+   IDEA: the investor's window into the motos their money funds, tier by tier.
+   PICTURE: the hero band with motos financed and money earned; the tier split as one bold bar.
+   COLOUR and TYPE: dark ink band, white cards, AVANZA green plus tier colours (green, amber, brick); Space Grotesk + Inter.
+   LAYOUT: top nav, content up to 1200px, cards in 3 then 1 column on phones. */
+:root{color-scheme:light;--bg:#F4F6F3;--line:#E2E6E1;--ink:#15201B;--mute:#5B6862;--soft:#4A5751;--g:#0F6B55;--gs:#E3F1EC;--gd:#0A4E3E;--am:#7A4A00;--ams:#FFF1D6;--rd:#A8322A;--rds:#FBE9E7;--t1:#0F6B55;--t2:#C98A14;--t3:#C2412D}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #7FD9BE;outline-offset:1px}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.topi{max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px "Space Grotesk",sans-serif}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--g);color:#fff;display:grid;place-items:center;font-style:normal}
+.nav{display:flex;flex-wrap:wrap;gap:4px}
+.nav button{border:0;background:none;padding:0 10px;height:40px;border-radius:8px;cursor:pointer;font-weight:500;color:var(--soft)}
+.nav button.on{color:var(--g);background:var(--gs);font-weight:600}
+.me{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 56px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font:600 30px/1.12 "Space Grotesk",sans-serif}
+h2{margin:0;font:600 18px/1.25 "Space Grotesk",sans-serif}
+.sub{margin:4px 0 0;color:var(--mute);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kr{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:9px 0;border-bottom:1px solid #EEF1EE}.kr:last-child{border-bottom:0}.kr span:first-child{color:var(--soft)}
+.btn{height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--g);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.gh{background:#fff;color:var(--ink);border:1px solid #CBD3CE}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chip{height:36px;padding:0 12px;border:1px solid #CBD3CE;border-radius:999px;background:#fff;cursor:pointer;font-size:13px;font-weight:600}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap;display:inline-block}
+.t-g{background:var(--gs);color:var(--gd)}.t-a{background:var(--ams);color:var(--am)}.t-r{background:var(--rds);color:var(--rd)}.t-n{background:#EEF1EE;color:#3F4B45}
+.hero{background:var(--ink);color:#fff;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:24px 36px;align-items:flex-end;justify-content:space-between}
+.hero .l{font-size:13px;color:#B8C4BE}.hero b{font:700 28px/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.sbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#EEF1EE}.sbar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid #EEF1EE;white-space:nowrap}
+.r{text-align:right}.scroll{overflow-x:auto}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.inp{height:46px;border:1px solid #CBD3CE;border-radius:10px;padding:0 12px;font-size:16px;background:#fff;width:100%}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--g);box-shadow:0 0 0 1px var(--g);background:#F7FBF9}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--g)}
+.tierrow{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EEF1EE}
+input[type=range]{width:100%;accent-color:var(--g);height:28px}
+.ov{position:fixed;inset:0;background:rgba(10,20,16,.5);display:grid;place-items:center;padding:16px;z-index:20}
+.dlg{background:#fff;border-radius:16px;padding:22px;width:min(480px,100%);display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow:auto}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;z-index:30;max-width:360px}
+.note{font-size:12px;color:var(--mute)}
+@media(max-width:900px){.g3,.g2{grid-template-columns:minmax(0,1fr)}.me span{display:none}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px">Cargando el portal…</p></div>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const $0=n=>'$'+Math.round(n).toLocaleString('en-US');
+const T=[{n:'Nivel 1',p:'Planes 1–2',r:'menor riesgo',rate:.08,c:'var(--t1)',par:3.6,loans:236,tot:500000},{n:'Nivel 2',p:'Plan 3',r:'riesgo medio',rate:.09,c:'var(--t2)',par:8.3,loans:122,tot:250000},{n:'Nivel 3',p:'Plan 4',r:'mayor riesgo',rate:.10,c:'var(--t3)',par:11.6,loans:84,tot:250000}];
+const OPTS=[['int','Mensual: solo intereses','Recibes intereses cada mes; el capital vuelve al vencimiento.'],['pi','Mensual: capital + intereses','Recibes una parte del capital y los intereses cada mes.'],['cap','Capitalizable','Los intereses se reinvierten y todo se paga al vencimiento.']];
+const MOTOS=['Honda CB125F','Haojue DK150','Suzuki GN125','Yamaha YBR125','Honda Wave 110'],CITIES=['San Miguel','Santa Ana','San Salvador','Usulután','La Libertad','Sonsonate'];
+const LOANS=[];[['AV-0418',0,2000,5,0],['AV-0415',0,1500,6,0],['AV-0412',2,1350,6,0],['AV-0409',0,1900,7,0],['AV-0405',2,1820,8,4],['AV-0398',0,1700,9,0],['AV-0391',2,1650,7,12],['AV-0386',0,2000,10,0],['AV-0377',0,1500,9,2],['AV-0360',2,1900,10,33],['AV-0355',0,2000,11,1],['AV-0349',2,1450,12,0]].forEach(([id,t,a,p,l],k)=>LOANS.push({id,t,a,p,late:l,plan:t===0?(k%2?1:2):4,moto:MOTOS[k%5],city:CITIES[k%6]}));
+const S={view:'login',pos:[600,0,400],opt:'int',paid:[['30 nov 2026',7.33],['31 oct 2026',7.33],['30 sep 2026',7.34]],res:[],pending:[],f:{t:-1,s:'all'},calls:[{id:'c1',t:0,amt:50000,date:'10 ene 2027',filled:.42},{id:'c2',t:1,amt:50000,date:'20 dic 2026',filled:.66},{id:'c3',t:2,amt:30000,date:'31 ene 2027',filled:.15}],inv:{amt:1000,sp:[50,25,25],opt:'int'},modal:null};
+const app=document.getElementById('app');
+const total=()=>S.pos.reduce((a,b)=>a+b,0);
+const monthly=(pos=S.pos)=>pos.reduce((s,v,k)=>s+v*T[k].rate/12,0);
+const share=l=>S.pos[l.t]*l.a/T[l.t].tot;
+const myLoans=()=>T.reduce((s,t,k)=>s+(S.pos[k]?t.loans:0),0);
+let tt;function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;clearTimeout(tt);tt=setTimeout(()=>t.remove(),3200)}
+const tag=(k,t)=>`<span class="tag t-${k}">${esc(t)}</span>`;
+const splitBar=pos=>{const tot=pos.reduce((a,b)=>a+b,0)||1;return `<div class="sbar">${pos.map((v,k)=>v?`<i style="width:${v/tot*100}%;background:${T[k].c}"></i>`:'').join('')}</div>`};
+
+const V={};
+V.login=()=>`<main style="max-width:460px;padding-top:64px"><div class="logo"><i>A</i>AVANZA <span style="font:400 14px Inter;color:var(--mute)">Inversionistas</span></div>
+<h1 style="margin-top:24px">Tu inversión, crédito por crédito.</h1><p class="sub" style="font-size:16px">Mira cuánto has ganado, a qué nivel de riesgo está tu dinero y qué motos está financiando.</p>
+<form id="login" class="card" style="display:flex;flex-direction:column;gap:14px;margin-top:8px"><label class="f">Correo<input class="inp" value="roberto.castro@email.com" autocomplete="username"></label><label class="f">Contraseña<input class="inp" type="password" value="demo1234" autocomplete="current-password"></label><button class="btn" type="submit">Entrar</button><span class="note">Prototipo: entra con cualquier dato. Usuario de ejemplo: Roberto Castro (INV-0147).</span></form></main>`;
+
+V.inicio=()=>{const tot=total();return `<section class="hero"><div style="max-width:520px;display:flex;flex-direction:column;gap:6px"><span class="l" style="font-size:14px">Hola, Roberto. Tu dinero está financiando</span><span style="font:700 52px/1 'Space Grotesk'">${myLoans()} motos</span><span style="color:#B8C4BE;font-size:15px">de trabajadores en El Salvador, repartido entre los niveles que elegiste.</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:30px"><div><div class="l">Invertido</div><b>${$(tot)}</b></div><div><div class="l">Intereses recibidos</div><b style="color:#7FD9BE">${$(S.paid.reduce((s,p)=>s+p[1],0))}</b></div><div><div class="l">Próximo pago · 31 dic</div><b>${$(monthly())}</b></div></div></section>
+${S.pending.length?`<div class="card" style="background:var(--ams);border-color:#F0D49A;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center"><div><b>Pendiente de depósito: ${$0(S.pending.reduce((s,p)=>s+p.amt,0))}</b><div style="font-size:14px;color:var(--am)">Transfiere a la cuenta de inversionistas ···8823 con la referencia INV-0147. Entra a tus niveles cuando el banco lo confirme.</div></div><button class="btn gh" data-act="simdep">Simular depósito confirmado</button></div>`:''}
+<div class="grid g3"><section class="card" style="display:flex;flex-direction:column;gap:10px"><h2>Tu reparto por nivel</h2>${splitBar(S.pos)}${S.pos.map((v,k)=>v?`<div class="kr"><span>${T[k].n} · ${T[k].p} · ${(T[k].rate*100).toFixed(0)}%</span><b>${$0(v)} · ${Math.round(v/tot*100)}%</b></div>`:'').join('')}<div class="kr"><span>Opción de pago</span><b>${OPTS.find(o=>o[0]===S.opt)[1]}</b></div><button class="btn" data-act="nav" data-arg="invertir">Invertir más</button></section>
+<section class="card" style="display:flex;flex-direction:column;gap:6px"><h2>Salud de tus niveles</h2>${S.pos.map((v,k)=>v?`<div class="kr"><span>${T[k].n} · mora 30+</span><b style="${T[k].par>10?'color:var(--rd)':''}">${T[k].par}%</b></div>`:'').join('')}<div class="kr"><span>Créditos al día en tus niveles</span><b>${Math.round(myLoans()*.91)} de ${myLoans()}</b></div><div class="kr"><span>Pérdidas asignadas a ti</span><b>$0.00</b></div><span class="note">Las pérdidas de un nivel se reparten solo entre sus inversionistas, a prorrata.</span><button class="btn gh" data-act="nav" data-arg="creditos">Ver mis créditos</button></section>
+<section class="card" style="display:flex;flex-direction:column;gap:10px"><h2>Capital calls abiertos</h2>${S.calls.slice(0,2).map(c=>callCard(c,true)).join('')}<button class="btn gh" data-act="nav" data-arg="calls">Ver todos</button></section></div>
+<div class="grid g2"><section class="card"><h2 style="margin-bottom:6px">Pagos recibidos</h2>${S.paid.map(([d,a])=>`<div class="kr"><span>${d} · intereses</span><b>${$(a)}</b></div>`).join('')}<div class="kr"><span>Capital</span><b>${S.opt==='int'?'Vuelve al vencimiento':S.opt==='pi'?'Se devuelve cada mes':'Se reinvierte'}</b></div></section>
+<section class="card"><h2 style="margin-bottom:6px">Estados de cuenta</h2>${['noviembre 2026','octubre 2026','septiembre 2026'].map(m=>`<div class="kr"><span>Estado de cuenta · ${m}</span><button class="btn gh" style="height:34px" data-act="stmt" data-arg="${m}">Ver</button></div>`).join('')}</section></div>
+<p class="note" style="margin:0">Datos ilustrativos. Las cifras se actualizan al cierre de cada mes.</p>`};
+
+function callCard(c,mini){const t=T[c.t],mine=S.pos[c.t]>0,r=S.res.find(x=>x.id===c.id);return `<div style="border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${t.n} · cierra ${esc(c.date)}</b>${r?tag('g','Reservaste '+$0(r.amt)):mine?tag('n','Tu nivel'):''}</div><span style="font-size:13px;color:var(--soft)">Se buscan ${$0(c.amt)} para créditos de ${t.p} · ${(t.rate*100).toFixed(0)}% anual</span><div class="sbar" style="height:8px"><i style="width:${c.filled*100}%;background:${t.c}"></i></div><span class="note">${Math.round(c.filled*100)}% reservado</span>${mini?'':(r?`<button class="btn gh" data-act="cancelres" data-arg="${c.id}">Cancelar reserva</button>`:`<button class="btn" data-act="reserve" data-arg="${c.id}">Reservar participación</button>`)}</div>`}
+
+V.creditos=()=>{const f=S.f;const list=LOANS.filter(l=>S.pos[l.t]>0&&(f.t<0||l.t===f.t)&&(f.s==='all'||(f.s==='ok'?l.late===0:l.late>0)));return `<div><h1>Mis créditos</h1><p class="sub">Los créditos que financia tu dinero. Por privacidad no mostramos datos personales de los clientes.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">${[[-1,'Todos mis niveles'],...T.map((t,k)=>[k,t.n])].filter(([k])=>k<0||S.pos[k]>0).map(([k,l])=>`<button class="chip ${f.t===k?'on':''}" data-act="ft" data-arg="${k}" aria-pressed="${f.t===k}">${l}</button>`).join('')}<span style="width:12px"></span>${[['all','Todos'],['ok','Al día'],['late','Con atraso']].map(([k,l])=>`<button class="chip ${f.s===k?'on':''}" data-act="fs" data-arg="${k}" aria-pressed="${f.s===k}">${l}</button>`).join('')}</div>
+<section class="card"><div class="scroll"><table><thead><tr><th>Crédito</th><th>Nivel</th><th>Moto</th><th>Ciudad</th><th class="r">Monto</th><th class="r">Tu parte</th><th class="r">Cuotas pagadas</th><th>Estado</th></tr></thead><tbody>${list.map(l=>`<tr><td>${l.id}</td><td>${T[l.t].n}</td><td>${l.moto}</td><td>${l.city}</td><td class="r">${$0(l.a)}</td><td class="r">${$(share(l))}</td><td class="r">${l.p}</td><td>${l.late?tag(l.late>30?'r':'a',l.late+' días de atraso'):tag('g','Al día')}</td></tr>`).join('')||'<tr><td colspan="8">Nada con este filtro.</td></tr>'}</tbody></table></div><p class="note" style="margin:10px 0 0">${list.length} de ${myLoans()} créditos mostrados en el prototipo. Tu parte = tu dinero en el nivel ÷ total del nivel × monto del crédito.</p></section>`};
+
+V.calls=()=>`<div><h1>Capital calls</h1><p class="sub">Cuando un nivel necesita más dinero para prestar, abrimos un capital call. Reserva tu participación y luego deposita.</p></div>
+<div class="grid g3">${S.calls.map(c=>`<section class="card">${callCard(c)}</section>`).join('')}</div>
+${S.res.length?`<section class="card"><h2 style="margin-bottom:6px">Tus reservas</h2>${S.res.map(r=>`<div class="kr"><span>${T[S.calls.find(c=>c.id===r.id).t].n} · ${S.calls.find(c=>c.id===r.id).date}</span><b>${$0(r.amt)} · pendiente de depósito</b></div>`).join('')}</section>`:''}`;
+
+V.invertir=()=>{const I=S.inv,sum=I.sp.reduce((a,b)=>a+b,0),amts=I.sp.map(p=>I.amt*p/100),rate=sum?amts.reduce((s,v,k)=>s+v*T[k].rate,0)/I.amt:0;return `<div><h1>Nueva inversión</h1><p class="sub">Elige cuánto, cómo repartirlo entre los niveles de riesgo y cómo quieres recibir tus pagos.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><section class="card" style="flex:999 1 520px;display:flex;flex-direction:column;gap:16px">
+<label class="f">Monto a invertir (US$)<input class="inp" id="amt" type="number" min="500" step="100" value="${I.amt}" style="max-width:240px"></label>
+<div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center"><b>Reparto por nivel</b><div style="display:flex;gap:6px;flex-wrap:wrap">${[['Conservador',[100,0,0]],['Balanceado',[50,25,25]],['Más rendimiento',[20,30,50]]].map(([l,s])=>`<button class="chip" data-act="preset" data-arg="${s.join(',')}">${l}</button>`).join('')}</div></div>
+${T.map((t,k)=>`<div class="tierrow"><label style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${t.c};margin-right:6px"></i>${t.n} · ${t.p} · ${(t.rate*100).toFixed(0)}% anual</span><span class="note">${t.r} · mora 30+ hoy ${t.par}%</span><input type="range" min="0" max="100" step="5" value="${I.sp[k]}" data-k="${k}" aria-label="Porcentaje en ${t.n}"></label><b class="r" style="font-size:18px">${I.sp[k]}%<div class="note" style="font-weight:400">${$0(amts[k])}</div></b></div>`).join('')}
+<div style="display:flex;justify-content:space-between;margin-top:10px;font-weight:600;color:${sum===100?'var(--gd)':'var(--rd)'}"><span>Total</span><span>${sum}% ${sum===100?'':'· debe sumar 100%'}</span></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><b>Cómo quieres recibir tus pagos</b>${OPTS.map(([k,l,d])=>`<label class="opt"><input type="radio" name="opt" value="${k}" ${I.opt===k?'checked':''}><span><b style="display:block">${l}</b><span style="font-size:13px;color:var(--soft)">${d}</span></span></label>`).join('')}</div></section>
+<section class="card" style="flex:1 1 280px;max-width:380px;display:flex;flex-direction:column;gap:10px;position:sticky;top:76px"><h2>Resumen</h2>${splitBar(amts)}<div class="kr"><span>Monto</span><b>${$0(I.amt)}</b></div>${amts.map((v,k)=>v?`<div class="kr"><span>${T[k].n}</span><b>${$0(v)}</b></div>`:'').join('')}<div class="kr"><span>Tasa promedio</span><b>${(rate*100).toFixed(2)}%</b></div><div class="kr"><span>Interés mensual estimado</span><b style="color:var(--gd)">${$(I.amt*rate/12)}</b></div><div class="kr"><span>Pago</span><b>${OPTS.find(o=>o[0]===I.opt)[1]}</b></div><button class="btn" data-act="confirmInv" ${sum===100&&I.amt>=500?'':'disabled'}>Confirmar inversión</button><span class="note">Mínimo $500. Estimado antes de mora. Tu dinero solo financia créditos de los niveles que elijas, y las pérdidas de un nivel solo afectan a ese nivel.</span></section></div>`};
+
+V.perfil=()=>`<div><h1>Mi perfil</h1><p class="sub">Roberto Castro · INV-0147 · Miami, FL · invierte desde octubre 2026</p></div>
+<div class="grid g2"><section class="card" style="display:flex;flex-direction:column;gap:10px"><h2>Opción de pago</h2>${OPTS.map(([k,l,d])=>`<label class="opt"><input type="radio" name="popt" value="${k}" ${S.opt===k?'checked':''}><span><b style="display:block">${l}</b><span style="font-size:13px;color:var(--soft)">${d}</span></span></label>`).join('')}<button class="btn" data-act="saveopt">Guardar</button></section>
+<section class="card"><h2 style="margin-bottom:6px">Documentos y verificación</h2>${[['Identidad verificada','g','Completo'],['Contrato de inversión','g','Firmado'],['Cuenta para pagos','g','···2231'],['Formulario fiscal','a','Por renovar en 2027']].map(([a,k,b])=>`<div class="kr"><span>${a}</span>${tag(k,b)}</div>`).join('')}</section></div>`;
+
+function shell(){return `<header class="top"><div class="topi"><div class="logo"><i>A</i>AVANZA</div><nav class="nav" aria-label="Secciones">${[['inicio','Inicio'],['creditos','Mis créditos'],['calls','Capital calls'],['invertir','Invertir'],['perfil','Perfil']].map(([k,l])=>`<button class="${S.view===k?'on':''}" data-act="nav" data-arg="${k}" aria-current="${S.view===k?'page':'false'}">${l}</button>`).join('')}</nav><div class="me"><span>Roberto Castro</span><button class="btn gh" style="height:36px" data-act="logout">Salir</button></div></div></header><main>${V[S.view]()}</main>${S.modal?`<div class="ov" data-act="closem"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">${esc(S.modal.title)}</h2>${S.modal.body}<div style="display:flex;gap:8px;justify-content:flex-end">${S.modal.ok?`<button class="btn gh" data-act="closem">Cancelar</button><button class="btn" data-act="okm">${esc(S.modal.ok)}</button>`:'<button class="btn" data-act="closem">Cerrar</button>'}</div></div></div>`:''}`}
+function render(keep){const y=window.scrollY;app.innerHTML=S.view==='login'?V.login():shell();window.scrollTo(0,keep?y:0);bind();if(S.modal){const i=document.querySelector('.dlg input');i&&i.focus()}}
+function bind(){
+ const f=document.getElementById('login');if(f)f.onsubmit=e=>{e.preventDefault();S.view='inicio';render()};
+ const a=document.getElementById('amt');if(a)a.onchange=()=>{S.inv.amt=Math.max(0,+a.value||0);render(true)};
+ document.querySelectorAll('input[type=range]').forEach(r=>{r.oninput=()=>{S.inv.sp[+r.dataset.k]=+r.value;const k=+r.dataset.k;render(true);const n=document.querySelector(`input[type=range][data-k="${k}"]`);n&&n.focus()}});
+ document.querySelectorAll('input[name=opt]').forEach(r=>r.onchange=()=>{S.inv.opt=r.value;render(true)});
+}
+const ACT={
+ nav:v=>{S.view=v;render()},logout:()=>{S.view='login';render()},
+ ft:k=>{S.f.t=+k;render(true)},fs:k=>{S.f.s=k;render(true)},
+ preset:s=>{S.inv.sp=s.split(',').map(Number);render(true)},
+ confirmInv:()=>{const I=S.inv;S.modal={title:'Confirmar inversión',ok:'Confirmar',body:`<p style="margin:0;font-size:14px;color:var(--soft)">Vas a invertir <b>${$0(I.amt)}</b>: ${I.sp.map((p,k)=>p?T[k].n+' '+p+'%':'').filter(Boolean).join(', ')}. Pago: ${OPTS.find(o=>o[0]===I.opt)[1]}.</p><p style="margin:0;font-size:14px;color:var(--soft)">Después, transfiere a la cuenta de inversionistas ···8823 con la referencia INV-0147. La conciliación del banco lo asigna a tus niveles.</p>`,run:()=>{S.pending.push({amt:I.amt,sp:[...I.sp]});S.view='inicio';toast('Inversión registrada. Te avisamos cuando llegue el depósito.')}};render(true)},
+ simdep:()=>{S.pending.forEach(p=>p.sp.forEach((v,k)=>S.pos[k]+=p.amt*v/100));S.pending=[];toast('Depósito conciliado. Tu dinero ya está en tus niveles.');render(true)},
+ reserve:id=>{const c=S.calls.find(x=>x.id===id);S.modal={title:'Reservar en '+T[c.t].n,ok:'Reservar',body:`<p style="margin:0;font-size:14px;color:var(--soft)">Capital call de ${$0(c.amt)} para créditos de ${T[c.t].p}, cierra el ${esc(c.date)}.</p><label class="f">Monto a reservar (US$)<input class="inp" id="ramt" type="number" min="500" step="100" value="1000"></label>`,run:()=>{const v=+document.getElementById('ramt').value||0;if(v<500){toast('El mínimo es $500');return}S.res.push({id,amt:v});c.filled=Math.min(1,c.filled+v/c.amt);toast('Reserva hecha. Deposita antes del '+c.date+'.')}};render(true)},
+ cancelres:id=>{const r=S.res.find(x=>x.id===id),c=S.calls.find(x=>x.id===id);c.filled=Math.max(0,c.filled-r.amt/c.amt);S.res=S.res.filter(x=>x.id!==id);toast('Reserva cancelada');render(true)},
+ stmt:m=>{const it=monthly();S.modal={title:'Estado de cuenta · '+m,body:`<div><div class="kr"><span>Saldo inicial</span><b>${$(total())}</b></div><div class="kr"><span>Intereses del mes</span><b>${$(it)}</b></div><div class="kr"><span>Pagado a tu cuenta ···2231</span><b>−${$(it)}</b></div><div class="kr"><span>Pérdidas asignadas</span><b>$0.00</b></div><div class="kr"><span>Saldo final</span><b>${$(total())}</b></div></div><span class="note">En producción se descarga en PDF.</span>`};render(true)},
+ saveopt:()=>{const r=document.querySelector('input[name=popt]:checked');if(r){S.opt=r.value;toast('Opción de pago actualizada desde el próximo mes')}},
+ closem:(a,e)=>{S.modal=null;render(true)},
+ okm:()=>{const m=S.modal;S.modal=null;m.run&&m.run();render(true)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;if(b.classList.contains('ov')&&e.target!==b)return;ACT[b.dataset.act]&&ACT[b.dataset.act](b.dataset.arg,e)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.modal){S.modal=null;render(true)}});
+render();
+}
+</script>
+</body>
+</html>
